@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strumento di Sostituzione Parole</title>
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --accent-color: #4cc9f0;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --danger-color: #e63946;
+            --success-color: #38b000;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 25px 0;
+            text-align: center;
+            box-shadow: var(--box-shadow);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+        }
+
+        .header p {
+            margin: 10px 0 0;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .container {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+        }
+
+        .panel {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 25px;
+            flex: 1;
+        }
+
+        .panel h2 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        textarea {
+            width: 100%;
+            height: 350px;
+            padding: 15px;
+            box-sizing: border-box;
+            border: 1px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            resize: vertical;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 2px rgba(76, 201, 240, 0.3);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+
+        th, td {
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+        }
+
+        th {
+            background-color: #f7f7f7;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 2px rgba(76, 201, 240, 0.3);
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #2d9300;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: white;
+            padding: 6px 10px;
+            font-size: 0.9rem;
+        }
+
+        .btn-danger:hover {
+            background-color: #d62828;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .result {
+            background-color: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-top: 30px;
+        }
+
+        .result h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .result-content {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            border: 1px solid #e0e0e0;
+            min-height: 150px;
+            white-space: pre-wrap;
+            line-height: 1.5;
+            overflow-wrap: break-word;
+        }
+
+        .counter {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #6c757d;
+            text-align: right;
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 200px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -100px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Sostituzione Parole</h1>
+        <p>Strumento per sostituire più parole in un testo</p>
+    </div>
+
+    <div class="main-container">
+        <div class="container">
+            <div class="panel">
+                <h2>Testo da modificare</h2>
+                <textarea id="sourceText" placeholder="Inserisci qui il tuo testo..."></textarea>
+                <div class="counter" id="sourceCounter">0 caratteri</div>
+            </div>
+
+            <div class="panel">
+                <h2>Lista di sostituzioni</h2>
+                <table id="replacementTable">
+                    <thead>
+                        <tr>
+                            <th>Parola da sostituire</th>
+                            <th>Con</th>
+                            <th style="width: 60px;">Azioni</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="text" placeholder="Parola originale"></td>
+                            <td><input type="text" placeholder="Sostituzione"></td>
+                            <td><button class="btn-danger delete-btn">✕</button></td>
+                        </tr>
+                        <tr>
+                            <td><input type="text" placeholder="Parola originale"></td>
+                            <td><input type="text" placeholder="Sostituzione"></td>
+                            <td><button class="btn-danger delete-btn">✕</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="action-buttons">
+                    <button id="addRowBtn" class="btn-primary">
+                        <span>+</span> Aggiungi riga
+                    </button>
+                    <button id="renderBtn" class="btn-success">
+                        <span>⟳</span> Renderizza
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="result">
+            <h2>Risultato</h2>
+            <div id="result" class="result-content">
+                Il testo modificato apparirà qui...
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Strumento di sostituzione parole | Creato con ❤️</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const sourceText = document.getElementById('sourceText');
+            const sourceCounter = document.getElementById('sourceCounter');
+
+            // Funzione per aggiornare i contatori
+            function updateCounter() {
+                const text = sourceText.value;
+                sourceCounter.textContent = text.length + ' caratteri';
+            }
+
+            // Aggiorna il contatore quando il testo cambia
+            sourceText.addEventListener('input', updateCounter);
+
+            // Aggiungi riga alla tabella
+            document.getElementById('addRowBtn').addEventListener('click', function() {
+                const tbody = document.querySelector('#replacementTable tbody');
+                const newRow = document.createElement('tr');
+                newRow.innerHTML = `
+                    <td><input type="text" placeholder="Parola originale"></td>
+                    <td><input type="text" placeholder="Sostituzione"></td>
+                    <td><button class="btn-danger delete-btn">✕</button></td>
+                `;
+                tbody.appendChild(newRow);
+
+                // Aggiungi event listener al nuovo pulsante di eliminazione
+                newRow.querySelector('.delete-btn').addEventListener('click', function() {
+                    tbody.removeChild(newRow);
+                });
+            });
+
+            // Aggiungi event listener ai pulsanti di eliminazione esistenti
+            document.querySelectorAll('.delete-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const row = this.closest('tr');
+                    row.parentNode.removeChild(row);
+                });
+            });
+
+            // Gestisci il pulsante Renderizza con animazione
+            document.getElementById('renderBtn').addEventListener('click', function() {
+                const btn = this;
+                btn.innerHTML = '<span>⟳</span> Elaborazione...';
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    const sourceText = document.getElementById('sourceText').value;
+                    let resultText = sourceText;
+
+                    // Raccogli tutte le sostituzioni
+                    const rows = document.querySelectorAll('#replacementTable tbody tr');
+                    const replacements = [];
+                    let replacementCount = 0;
+
+                    rows.forEach(row => {
+                        const inputs = row.querySelectorAll('input');
+                        const original = inputs[0].value.trim();
+                        const replacement = inputs[1].value.trim();
+
+                        if (original && replacement) {
+                            replacements.push({original, replacement});
+                        }
+                    });
+
+                    // Applica le sostituzioni
+                    replacements.forEach(item => {
+                        // Usa una regex per sostituire solo parole intere (evita sostituzioni parziali)
+                        const regex = new RegExp('\\b' + escapeRegExp(item.original) + '\\b', 'g');
+                        let count = 0;
+                        resultText = resultText.replace(regex, function() {
+                            count++;
+                            return item.replacement;
+                        });
+                        replacementCount += count;
+                    });
+
+                    // Mostra il risultato
+                    const resultElement = document.getElementById('result');
+                    resultElement.textContent = resultText;
+                    resultElement.innerHTML += replacementCount > 0 ?
+                        `<div style="margin-top: 15px; font-size: 0.9rem; color: #4361ee;">
+                            Sostituzioni effettuate: ${replacementCount}
+                        </div>` :
+                        `<div style="margin-top: 15px; font-size: 0.9rem; color: #6c757d;">
+                            Nessuna sostituzione effettuata
+                        </div>`;
+
+                    // Ripristina il pulsante
+                    btn.innerHTML = '<span>⟳</span> Renderizza';
+                    btn.disabled = false;
+
+                    // Effetto di evidenziazione sul risultato
+                    resultElement.style.transition = 'background-color 0.5s ease';
+                    resultElement.style.backgroundColor = '#e6f7ff';
+                    setTimeout(() => {
+                        resultElement.style.backgroundColor = '#f8f9fa';
+                    }, 500);
+
+                }, 600); // Simula un breve tempo di elaborazione
+            });
+
+            // Funzione helper per evitare problemi con caratteri speciali nelle regex
+            function escapeRegExp(string) {
+                return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            }
+
+            // Inizializza il contatore
+            updateCounter();
+        });
+    </script>
+</body>
+</html>
